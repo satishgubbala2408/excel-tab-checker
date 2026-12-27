@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --page: #f3f6f5;
+  --paper: #ffffff;
+  --ink: #16211d;
+  --quiet: #55635d;
+  --line: #cfd8d4;
+  --green: #0f6b4c;
+  --on-green: #ffffff;
+  --warn: #9a3412;
+  --warn-paper: #fff3e8;
+  --warn-line: #d97742;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101614;
+    --paper: #18211e;
+    --ink: #e6eeea;
+    --quiet: #9fb0a9;
+    --line: #33413c;
+    --green: #5cc79f;
+    --on-green: #0b1a14;
+    --warn: #ffb38a;
+    --warn-paper: #33211a;
+    --warn-line: #c8703f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 40px 20px 32px; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h2 { margin: 0; font-size: 1.25rem; }
+h3 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+p { margin: 0; }
+a { color: var(--green); }
+.lead { margin-top: 6px; color: var(--quiet); font-size: 1.1rem; }
+.small { color: var(--quiet); font-size: .9rem; }
+[hidden] { display: none !important; }
+
+button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--green); }
+button.main { background: var(--green); border-color: var(--green); color: var(--on-green); }
+button.main:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.drop { margin-top: 28px; padding: 32px 20px; text-align: center; background: var(--paper); border: 2px dashed var(--line); border-radius: 10px; }
+.drop.over { border-color: var(--green); border-style: solid; }
+.drop-title { font-size: 1.15rem; font-weight: 600; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0; }
+
+.option { margin-top: 20px; }
+.option label { display: block; font-weight: 600; }
+.option input { width: 100%; max-width: 380px; margin: 6px 0; padding: 8px 10px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+
+#results { margin-top: 36px; }
+.summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* one file: the notes on top, its row of tabs at the bottom, as in Excel */
+.file { margin-top: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.file .text { padding: 16px 20px; }
+.file ul { margin: 8px 0 0; padding-left: 20px; }
+.file li + li { margin-top: 6px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0 6px; padding: 0 14px 14px; border-top: 1px solid var(--line); background: var(--page); list-style: none; margin: 0; }
+.file .tabs li { margin: 0 0 6px; padding: 7px 12px 8px; max-width: 100%; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 7px 7px; background: var(--paper); font-size: .85rem; color: var(--quiet); }
+.tabs b { display: block; font-size: .95rem; color: var(--ink); overflow-wrap: anywhere; }
+.file .tabs .is-hidden { border: 1.5px dashed var(--warn-line); border-top: 0; background: var(--warn-paper); color: var(--warn); }
+.tabs .is-hidden b { color: var(--warn); }
+.tabs .other-job { color: var(--warn); font-weight: 600; }
+
+#good:not(:empty) { margin-top: 28px; }
+#good ul { margin: 8px 0 0; padding-left: 20px; color: var(--quiet); }
+#good li { overflow-wrap: anywhere; }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--quiet); font-size: .9rem; }
+@media (max-width: 520px) { main { padding-top: 24px; } h1 { font-size: 1.6rem; } .buttons button { width: 100%; } }

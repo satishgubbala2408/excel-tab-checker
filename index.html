@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Excel Tab Checker</title>
+<meta name="description" content="Find hidden tabs and different job numbers in Excel files. Files are read on your own computer.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Excel Tab Checker</h1>
+    <p class="lead">Find hidden tabs and different job numbers before you use a file.</p>
+  </header>
+
+  <section id="drop" class="drop" aria-label="Choose files">
+    <p class="drop-title">Drop Excel files or a folder here</p>
+    <div class="buttons">
+      <button type="button" id="pick-files" class="main">Choose files</button>
+      <button type="button" id="pick-folder">Choose a folder</button>
+      <button type="button" id="samples" hidden>Try sample files</button>
+    </div>
+    <p class="small">Works with .xlsx, .xlsm and .xls. Files are read on your computer and are not uploaded.</p>
+    <input type="file" id="files" multiple accept=".xlsx,.xlsm,.xls" hidden>
+    <input type="file" id="folder" webkitdirectory hidden>
+  </section>
+
+  <div class="option">
+    <label for="labels">Words before the job number</label>
+    <input type="text" id="labels" autocomplete="off" spellcheck="false" aria-describedby="labels-help">
+    <p id="labels-help" class="small">Change this if your files use another word, for example <b>Project No</b>. Put a comma between words.</p>
+  </div>
+
+  <section id="results" hidden aria-labelledby="summary">
+    <div class="summary">
+      <h2 id="summary" role="status"></h2>
+      <button type="button" id="copy" hidden>Copy results</button>
+    </div>
+    <div id="cards"></div>
+    <div id="good"></div>
+  </section>
+
+  <noscript><p>This page needs JavaScript to read your files.</p></noscript>
+
+  <footer>
+    <p>Free to use and change. <a href="https://github.com/satishgubbala2408/excel-tab-checker">See the code on GitHub</a>. Made by Satish Gubbala.</p>
+  </footer>
+</main>
+<script src="reader.js"></script>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
